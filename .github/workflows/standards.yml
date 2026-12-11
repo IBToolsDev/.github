@@ -1,0 +1,42 @@
+# The IBTools standards check (STANDARDS.md), shared by every repository.
+#
+# A repository runs it with this file at .github/workflows/standards.yml:
+#
+#   name: Standards
+#   on:
+#     push:
+#       branches: [main]
+#     pull_request:
+#   jobs:
+#     standards:
+#       uses: IBToolsDev/.github/.github/workflows/standards.yml@main
+
+name: IBTools standards
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  standards:
+    name: IBTools standards
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v4
+
+      - name: Check out the standards
+        uses: actions/checkout@v4
+        with:
+          repository: IBToolsDev/.github
+          ref: main
+          path: .ibtools-standards
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check the IBTools standards
+        run: python .ibtools-standards/scripts/check_standards.py --repo "${{ github.repository }}" .

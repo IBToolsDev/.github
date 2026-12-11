@@ -1,0 +1,11 @@
+# This repository follows its own standards.
+name: Standards
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  standards:
+    uses: ./.github/workflows/standards.yml
